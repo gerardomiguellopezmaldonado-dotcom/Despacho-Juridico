@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Despacho Penal · Defensa penal</title>
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--tx:#14213d;--mu:#5b6478;--ac:#9a7b2f;--bt:#14213d;--bo:#fff;--bd:#e2ded3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1424;--sf:#141e35;--tx:#eef0f5;--mu:#a3acc0;--ac:#d4b25c;--bt:#d4b25c;--bo:#0c1424;--bd:#26324d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1424;--sf:#141e35;--tx:#eef0f5;--mu:#a3acc0;--ac:#d4b25c;--bt:#d4b25c;--bo:#0c1424;--bd:#26324d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;max-width:1040px;margin:0 auto}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.1rem}.brand b{color:var(--ac)}
+nav a{color:var(--mu);text-decoration:none;margin-right:18px;font-size:.95rem}
+@media(max-width:640px){nav{display:none}}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:600 .95rem system-ui,sans-serif;background:var(--bt);color:var(--bo);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.hero{background:linear-gradient(135deg,#0b1730,#1b2d57);color:#f3efe3;padding:64px 0 72px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);max-width:680px}.hero h1 em{color:#d4b25c;font-style:normal}
+.hero p{max-width:560px;color:#cfd6e6;font-size:1.1rem}
+.hero .btn{background:#d4b25c;color:#0b1730;margin:8px 10px 0 0}.hero .btn.ghost{background:transparent;color:#f3efe3;border:1px solid #5a6a92}
+section{padding:56px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.card h3{font-size:1.1rem}.card p{margin:0;color:var(--mu);font-size:.95rem}
+.n{font:700 1.6rem Georgia,serif;color:var(--ac)}
+.cta{background:var(--sf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.tm{text-align:center}.av{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:var(--bt);color:var(--bo);font:700 1.4rem Georgia,serif}.tm h3{margin-bottom:.2em}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pz{display:inline-block;background:var(--bt);color:var(--bo);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:600;margin-bottom:10px}.ref{font-size:.78rem;color:var(--ac);margin-top:8px!important}.nt{margin-top:18px;font-size:.88rem;color:var(--mu)}
+.mv .card{border-top:3px solid var(--ac)}.mv .card p{font-size:1rem;line-height:1.7}.vl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.vl span{border:1px solid var(--bd);background:var(--sf);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:600}
+.vl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.vl span{border:1px solid var(--bd);background:var(--sf);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:600}.mv .card{border-top:3px solid var(--ac)}.mv .card p{font-size:1rem;line-height:1.7}
+.wab,.m .wab{display:block;background:#168a48;color:#fff;text-align:center;border-radius:10px;padding:9px 12px;font-weight:600;font-size:.9rem;text-decoration:none}#chat>.wab{margin:0 14px 8px}
+footer{padding:28px 20px 90px;text-align:center;color:var(--mu);font-size:.85rem;max-width:760px;margin:0 auto}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.pn{position:fixed;z-index:30;display:none;flex-direction:column;background:var(--sf);border:1px solid var(--bd);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.pn.open{display:flex}
+#chat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px));height:min(600px,calc(100% - 24px - env(safe-area-inset-top,0px)));border-radius:16px;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#14213d;color:#f3efe3;font-weight:600}
+.ph button{background:none;border:0;color:inherit;font-size:1.4rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;font-size:.95rem}
+.m.b{background:var(--bg);border:1px solid var(--bd);align-self:flex-start}
+.m.u{background:var(--bt);color:var(--bo);align-self:flex-end}
+.m a{color:var(--ac);font-weight:600}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px}
+#chips button{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:.82rem;cursor:pointer}
+#f{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+#f .btn{padding:10px 16px}
+.dis{font-size:.72rem;color:var(--mu);padding:0 14px 10px}
+#admin{inset:0;border:0;overflow-y:auto;padding:20px calc(16px + env(safe-area-inset-right,0px)) 40px;z-index:40}
+#admin .in{max-width:720px;margin:0 auto;width:100%}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0}
+label input,label textarea{margin-top:4px}textarea{min-height:110px}
+#admin .card{margin:12px 0}
+</style></head><body>
+<header><div class="brand"><span data-b="name">Despacho Penal</span> <b>·</b> Defensa penal</div>
+<nav><a href="#areas">Áreas</a><a href="#servicio">Servicio</a><a href="#proceso">Proceso</a><a href="#nosotros">Nosotros</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a></nav>
+<button class="btn ghost" id="adminBtn" hidden>Entrenar bot</button></header>
+
+<div class="hero"><div class="w">
+<h1>Tu libertad y tu defensa, <em>en manos expertas</em></h1>
+<p>Especialistas exclusivamente en materia penal. Atención confidencial, estrategia clara y acompañamiento en cada etapa del proceso.</p>
+<button class="btn" data-open>Preguntar al asistente virtual</button>
+<a class="btn ghost wa" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+</div></div>
+
+<section id="areas"><div class="w"><h2>Áreas de práctica</h2><div class="g">
+<div class="card"><h3>Detención y Ministerio Público</h3><p>Defensa inmediata desde el primer momento: declaraciones, carpetas de investigación y citatorios.</p></div>
+<div class="card"><h3>Audiencias y juicio oral</h3><p>Litigación en el sistema penal acusatorio, desde la audiencia inicial hasta la sentencia.</p></div>
+<div class="card"><h3>Amparo penal</h3><p>Protección frente a órdenes de aprehensión y actos que vulneren tus derechos.</p></div>
+<div class="card"><h3>Medidas cautelares</h3><p>Estrategia para enfrentar el proceso en libertad y evitar la prisión preventiva.</p></div>
+<div class="card"><h3>Víctimas y ofendidos</h3><p>Asesoría jurídica, denuncia, seguimiento y reparación del daño.</p></div>
+<div class="card"><h3>Fraude y delitos patrimoniales</h3><p>Defensa y representación en delitos económicos, robo, abuso de confianza y más.</p></div>
+</div></div></section>
+
+<section id="servicio" class="cta"><div class="w"><h2>Ejemplo de servicio: defensa penal integral</h2>
+<p style="color:var(--mu);max-width:680px">Te acompañamos desde la detención hasta la sentencia y los recursos. Así se ven las etapas del proceso penal acusatorio y sus plazos principales.</p>
+<div class="g">
+<div class="card"><span class="pz">Hasta 48 horas</span><h3>1. Detención y Ministerio Público</h3><p>El Ministerio Público debe liberar a la persona o ponerla a disposición del juez. Intervenimos desde el primer momento para cuidar sus derechos.</p><p class="ref">Art. 16 Constitución</p></div>
+<div class="card"><span class="pz">72 h (ampliable a 144 h)</span><h3>2. Audiencia inicial y vinculación a proceso</h3><p>El juez revisa la detención, se formula la imputación y se decide si se vincula a proceso. La defensa puede pedir duplicar el plazo para preparar mejor el caso.</p><p class="ref">Arts. 19 Constitución y 313 CNPP</p></div>
+<div class="card"><span class="pz">2 a 6 meses</span><h3>3. Investigación complementaria</h3><p>El juez fija el plazo: hasta 2 meses si la pena máxima no pasa de 2 años de prisión, y hasta 6 meses si la excede. Aquí se reúnen las pruebas de la defensa.</p><p class="ref">Art. 321 CNPP</p></div>
+<div class="card"><span class="pz">15 días</span><h3>4. Acusación</h3><p>Al cerrar la investigación, el Ministerio Público tiene 15 días para acusar o solicitar otra salida. Después sigue la etapa intermedia, donde se depuran las pruebas.</p><p class="ref">Art. 324 CNPP</p></div>
+<div class="card"><span class="pz">Según el caso</span><h3>5. Juicio oral y sentencia</h3><p>Presentamos las pruebas, interrogamos a testigos y peritos y alegamos ante el tribunal. No hay un plazo único: depende de la complejidad y de la agenda del tribunal.</p></div>
+<div class="card"><span class="pz">3 o 5 días</span><h3>6. Apelación</h3><p>3 días contra autos y resoluciones, y 5 días contra la sentencia definitiva, contados desde que surte efectos la notificación.</p><p class="ref">Art. 471 CNPP</p></div>
+</div>
+<p class="nt">Los plazos son generales y pueden variar según el estado, el delito y las reformas vigentes. Algunos corren de momento a momento y otros por días, así que conviene revisarlos con un abogado en tu caso concreto. La prisión preventiva, además, tiene un límite máximo de 2 años.</p>
+<button class="btn" data-open style="margin-top:14px">Consultar mi caso con el asistente</button></div></section>
+
+<section id="proceso" class="cta"><div class="w"><h2>Cómo trabajamos</h2><div class="g">
+<div><div class="n">01</div><h3>Consulta confidencial</h3><p>Escuchamos tu caso y evaluamos tu situación con total reserva.</p></div>
+<div><div class="n">02</div><h3>Estrategia de defensa</h3><p>Diseñamos un plan claro, con alcances y honorarios por escrito.</p></div>
+<div><div class="n">03</div><h3>Acompañamiento total</h3><p>Estamos contigo en cada audiencia y cada decisión importante.</p></div>
+</div></div></section>
+
+<section id="nosotros"><div class="w"><h2>Misión y visión</h2><div class="g mv">
+<div class="card"><h3>Nuestra misión</h3><p>Brindar defensa y asesoría penal de excelencia, con ética, cercanía y estrategia, para proteger la libertad y los derechos de cada persona en todas las etapas del proceso, y ofrecerle orientación clara y oportuna cuando más la necesita.</p></div>
+<div class="card"><h3>Nuestra visión</h3><p>Ser un despacho penalista de referencia en México, reconocido por su rigor jurídico, su trato humano y su uso de la tecnología para hacer la justicia penal más comprensible y accesible.</p></div>
+</div>
+<div class="vl"><span>Ética</span><span>Confidencialidad</span><span>Compromiso</span><span>Rigor jurídico</span><span>Cercanía</span><span>Innovación</span></div></div></section>
+
+<section id="equipo"><div class="w"><h2>Nuestro equipo</h2><div class="g">
+<div class="card tm"><div class="av"><img src="data:image/jpeg;base64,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" alt="Mariana Pamela Galván Tinoco"></div><h3>Mariana Pamela Galván Tinoco</h3><p>Equipo jurídico</p></div>
+<div class="card tm"><div class="av"><img src="data:image/jpeg;base64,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" alt="Eduardo Heriberto Bobadilla Santiago"></div><h3>Eduardo Heriberto Bobadilla Santiago</h3><p>Equipo jurídico</p></div>
+<div class="card tm"><div class="av"><img src="data:image/jpeg;base64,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" alt="Fernando Daniel Martínez Pérez"></div><h3>Fernando Daniel Martínez Pérez</h3><p>Equipo jurídico</p></div>
+<div class="card tm"><div class="av"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6KooopgFFFFABRRXEfED4m6Z4It/IAF7qki5jtVPQf3nPYfqaNg3Oyuru3srZ7i6njghQZaSRgqj8TXnmufHLwppUjRWrzanIveBcJn/eNfP3irxxrXim7M2rXrTc5SBflii9gvT8Tk1ysl05JzyajmfQ05Etz6HH7RlqZwDocixZ5PnAt/KreqftDaJBbx/2fZzXEzDLB/lCf4180pJI745Y/Wr1/a7LeNwu04yeaV2PlTPdbb9o9PNxcaKCv+zMAf5V1uifHDwnqrrHcyzaZIf+fhfk/wC+hXyakzKeVyPpmpRcFRyhx7H+lO7DlR93Wl7a39utxaXEVxC3R4nDKfxFTV8V+GvF2seG7sXOjajLbOTlo85R/qp4NfQngD40af4leLTtZVNO1I/KGziKU+xP3T7GmpEOLR6hRRRVEhRRRQAUUUUAFFFFABRRXN+OfFsHg7w3Nfvh52/dwR/33PT8B1oGlcwvid8SovB9h9isSkurzr8inkQr/fb+g718walqU95czXVzO888zFpJXOWc/WrOt6rdarqc93eTtLczMZJpG7e1YjtvO4/dHQVi3zM2S5SKWTPJ6/yqozljU5jeZuBx3NT29o0rhIlLt7Cq2Js2xNNGLhC/TNbmsQSGFHUHG3gdgPSpdP8ACl++2TymAPqK7Sx8JvPp5hdWJxnaaylUSOqnRk1Y8jOC2MbWpDIyHkEe9eh6n4AkSMuiEv3ritQ0+awnaORDx6jmqjUUiJ0ZQ3KiPnkcH9D/AIVoW8olwGyHX8xWT5ZX5ozx6dqmjcv0JDL2qmrmWx9AfCr4wPbyxaB4jmLRcJBdOeU9Ax9PftXvQIIBBBB6EV8MwSfaIwwOJUr6J+CfxCOsWI8O6lLm8tl/0d2PLoP4T7j+X0qoy6MmceqPXaKKKsyCiiigAooooACQASeAK+Yvi54vbX/FEkULlrWyJihUHhm7mvdPiN4gHhzwTeXSttmlXyYv95u/4DJr5H1K5bcWJJkYkA+56mspvobU11K0h8x/LU7jn5j6mmPECcMcIv6062UJEZDxnp9KheQzvtUfL/OpRbBFa5nWFFwM4+teueDPBlvFbpPMgd2APIrhvD2j+bcw5XLMwAr3XR7VYLZFxwABXPVqXdkehh6VlzMsQaZbxRhViUD6VOLVEHCgVcRRTiorKx0cxlT2SODla5LxP4HttYgZkQJMBwwrviu41BLDlaVmtUVdS0Z8za14YvtJuWVomH4cEVhvGQdyfKy9RX01q2kwXsBSWMMPcV4/4x8JfYWae3BAHP0renV6M4a2GsuaJxltNl8phZR1Xs1b+katPo+r2mq2khjmhkDA+hFcyMSNg/LIvpWjZTecGhl4fHX1966JLqcafRn2v4a1yDxJ4ds9Vt8bbhAWUfwt/EPwNaleFfs/+KCJbvw9cyfeHmwg/wB4cMPy5/Cvda1i7q5hJWdgooopkhRRR0oA8J+Putl9TsNJR/khjMzqPU8D9BXgt2WmucA552j2ru/ibrX9r+O9TuQ25FkMSf7q8VwMPzXW7OcZrnvdtnTaySJbp/LiSIdT1qxpFmZ5lAGaosGubtvr+Qrs9Jk0/QbZJ7oGSZhlYV5Yj+gqZuysjalFN3ex23hLQTCUnmX5z09hXoUEYRQAOa8mtPiRcROFj0VmHb94cn07V02m/EGadgtxo88BxzznFc6g92ej7WNrRO+Q4GMc04kAetYVn4gju5/LVCOASewzWusgfpRYCZcE9KR0BqvNc+RCXIJx6Vzeo+Lr2FStlp/2iQggbicD607XA350zkYrA1jSIb+1eF0BDDBrn7nWfHt62LWwtYQ3TjOPqSaqsfiBCfMmSN1HVVCnNL2a7h7XpY8x8VeG7jQtSZZFPkscxyAfpWXbv52F4Eqcg+tevy6jD4ggk03U7X7PehTmNhw30ryXWrE6VqjxKTtU5U+ldFOTejPPrU1H3o7HReGtal0XXrLVoCVeGRWYeuDz+nFfZFndx31jDdQtujmQSKfUEZr4fgmElusw9iwHr3/Svq74QasdV+HFiHbdJalrdv8AgJ4/TFawetjlqLS53FFFFamIVmeJNSXSPDWoXzHHkwMwPvjitOvOPjfqv2HwE1qrYe8lWP8ADOT/ACpSdkVFXdj5o1K4M0ssrnJYlj9Sc1k2v/LSQ9eatXr/ALpsdWqnbMNkmD24rBLQ6HuW9Ht5bq6CxLuZmzz0r2Hw14bsNOgWeeJbm7flpZQD+A9BXn3w/tRJM0hOCDgVr+K/Emt6dC9tHp3yMOJ45SQR9MZFc825S5UejRioU+eSPSv+Eg0e2bysxEjqqKCF+p6Cpv7S0+6IIXcP74AYD8RnFfPhtp9a0W9u7rUW/tBMeTaD5Awzzx3OM8Vb8D6Rqh1+CVHvtOQbi8qRnZt28AKc5JP4VoqStuR9Zbl8J9AQxQRtvjVcN3Hete3Ksgx1riPDl5qEizW99Ay7BlLgjYJf+A9j9OK6exuSowTxXPezsdtuaN0aF2o8vkZFYFzew2rhFUFj/COprTuLosSM8VwevWV7fajPDMlzbWLfKZLdgXkGPrwPYU17zBJxRp3HjewsrkQy3NpG5GSrTjPXGPrWjaeJ7S/RWidSj8K4OVbHXBr57l8GapHdyQz2czDdtSVeQMn7zdzx2re1Ozk0/WEfwhFf2kW0I6yoSjsBy209M9cVu6UbaM441ql3zRPYNZ0q11SEORsnjO6OVfvKf8K8b+IVsYtRjJAB74716B4Pj8VToJdYvrfyP+eaw/Ofq3b8q5H4mKr34bPC1nDSVjSuuak5WscjpR3WkqHpg19Cfs86qJLbVNMY/MCk6/lg14BpyhLcgjlhk16L8EdXOn/EeCJmxHdq0R545HH611L4jypfCfUtFFFbHOFeB/tB6oZNWsNOVuIYzKw9CeK98r5X+MWofbfHt/g5CuIh9B/+qs6mxrSV2eaX8mIyarWpxE/1qS8bcV/Oq0TjynHapWxb3PSPhxDuhJ7Fq9OGl291DtmiVx7iuD+HMGNIjkIwWOa9Ms8MB7Vwz1lc+ipRtSRlDwzYqflt0Hf7oq3FpSLwo4HoMVvxxAgZHWnvEsaE44osyHJbGGbRYU4GKmt4MLzRcXClsYzUsDMwwBz3qEX0GyRZfjpSmzSQZKg/WiaXyxu25A61etWjmgBWmiG7GUdOhjbOym/YoSxbyx+VbjQq3bNRPEoJ4FVZiUjFmiCJ8q4xXkHxFH+nKpHU5r2e7+VTmvHfidn7Zbv68VVP4kKuv3TZx8EuSR7GrfhjUW0/xDZXSsVaKZWyPrmsmJyrZ9qdbMFuuOACD+tdh4Z932s63NpDOpyJEDg/UZqWue8A3v8AaHgLSZ85JgVT+HH9K6Gtkc73Gyv5cLv/AHVJr408bXZn8Q3kuclpXbP419eeIboWXhy/uCcCOFj+lfFviCUyXrsT1YfqaxqbpG1LZsxb58HjsKrodsRHpUl4czEdqiPEXuTmqWwnue4eBY8eG7Rh3QV3FqxXArhPh5P5nhm2XPKDFd3b4IHrXnS+Jn0tN3pr0Nq3f5RS3TbkxmqsL7V60skuRyarm0sYuOtzKn/czEuucjgetRaZrHmbi9vLbOD9yYDJ9+CRV2dUkzvAx71SY2hUqWBPbFZryNlqia41OMSAeTLKG+95a5x7mrllIvm5j+7is+1gt2OY33Z681qwRLEOO1MmWmhdEoqOZhg1Xcsr5HNOfJQc9adzNIzL6U8jtXk3xNXFvBK3TzQBXrl3Dkc15J8XXEWn2q5AzLnHrVU/jQ8Q0qLPPl++PekRsXQHY0W53KD6GmE7bhDXaeCfX/wYuTc/DKxBPMZZP1rva8v+Acxk+HzIT/q52FeoVpHYxluzjvinfiw8AXp3bWmxGPU5PNfI2rHfeKD3bNfRXxz1bbaWenK3VjIwz6V84Xzb9T+hrF6zN4q1My7s5mNMmJEYPfNOuTl8+9Nn/wBSPrWhmeqfC29D6UYe6MQa9RtxwMV4H8N9XFlrZtmbAl5AzXvViVkjVg3avPrK02e7hKnPSXkasSZUCuc8R6zd6RE00NlJdIv3gnUe9dJCwC461WuYlkU5UHNZ3N+up5beeK9Tv8CaOdEb/llGhH61DHqUsUiyzW9woxgDZn+VdxP4ZtJ5C6bomPOFPFRf8I1cK4KXYbA4yuMVd0dlOdNK1zmE1ycOPs9tdKinJO3Bz+NbNj4x1IMsUVhNdueEjK7WJ+tbtv4ZSf8A4+Z2bPXAAzW1a6XaWK4ghVT645/Oq6GVWrB6bjbCS5mgU3cSxSHqqnIH41ZkXaCRTgAfrTJvumoZyIo3BwpYmvCPjBf+drVpaA8xqXI+vA/rXter3cdpaSTSOFRFLEk4AAr5m13VDrviG7vySUdsR+yjpW2HjeVzlxtS0OTuSaactg+1NkGJsVJp4/eHj0qKVv8AST9TXX1PL6H01+zpc+b4X1CHP3Jg2PqK9krwH9m68Au9VtM/ejWQD6H/AOvXv1XHYznufL3xK1w6x4quJN2Y48qv0FeVO2+8dq6bWbkubiYnJY4FcmrfOxPc1hDV3OmeiSK85Byf9qm3AIgFEn3fSi4/1NamBDbSyW11HcRHDxncMV714K8VR6nYx5cCQDDLmvBYeeCOa6Hw9eT2NyJYHKsOo9awrR5kdeEqOD8j6Sim8xM561MORzzXBaD4sWeIJIdrgdDXVWmrRTHAYH8a4NtGewmmro2ookOM96f5C54FQRXAOMHirAkHat4pNEu45Y8dqkYYHr7UiMMZJqKedVU8iqasZ6tisQpGMVTubjkkkDFQT6gkSM7MAo7mvO/G3i6drOW309zGCMNKOpHoP8ay30Kb5VdnNfFXxwtzJJoOnyblBxcyKeP9wf1/KvO7a3/dgnjviomh3XRye/NXnxFasehC4FejCKjGyPEqTdSTlIfp7ZLH1aoZT/pMnsxqTTj8n45qKXi6mGO9HUjoew/s+3wtvG6RlsCeFkNfUNfHXwkvfsfjiwYtt+fafxr7EVtyBh3GaqBM+jPiDVZSIFTOSeTWCDnJz0BrR1abLnHYYFZi8hvYYrKGxtN3ZXlJyfqKkdd0YFRE7yT6mpozuQZ9a0MkQKNsoX1rd0aPdKMetY1wgWSM+tdJoUZaYEDrg1jVeh0UI+8dVb2RCBl6+1aNtdXFu4yTxVzTbYPCvFaJ00MPu15zke1GNkWNP8QNtAkyK3YNXjZch8+1c7Dp+z+HNaNvYrx8oFNTaLNd9YRI87qx73WZ5GIjQ4Pc1c+yxhcYFUp4AAcUOo2FkYV/cTyqRI5I7DtXD+JJcRMtdzqC7VJHJrz3xM5yRV03eRzVtInGBsTknualu3/0X/eNV3H74H3qW7/490r00eI+pZ04fJio5/8Aj7lPcmn6YcJmorg/6XIfWl1B7HSeDLkWviaxm7CVCfzr7YsJPNsIXznKCvhLSZzHcxOONpBr6j+HPxZ0jWPsuh3zGz1EjYm8/JKfRT6+xpxeopK8bn//2Q==" alt="Ana Sophia Rodríguez Quezada"></div><h3>Ana Sophia Rodríguez Quezada</h3><p>Equipo jurídico</p></div>
+</div></div></section>
+
+<section id="contacto"><div class="w"><h2>¿Necesitas ayuda ahora?</h2>
+<p style="color:var(--mu)">En materia penal el tiempo importa. Escríbenos o platica con nuestro asistente.</p>
+<button class="btn" data-open>Hablar con el asistente</button>
+<a class="btn ghost wa" target="_blank" rel="noopener" hidden>WhatsApp</a>
+<a class="btn ghost" id="mail" hidden>Enviar correo</a></div></section>
+
+<footer>La información del asistente virtual es orientativa y general; no sustituye la asesoría de un abogado ni crea una relación abogado-cliente. © <span data-b="name">Despacho Penal</span></footer>
+
+<button class="btn" id="fab" data-open>Asesoría rápida</button>
+
+<div class="pn" id="chat"><div class="ph"><span>Asistente virtual</span><button id="cx" aria-label="Cerrar">×</button></div>
+<div id="msgs"></div><div id="chips"></div>
+<a class="wa wab" target="_blank" rel="noopener" hidden>¿Necesitas ayuda? Habla con un abogado por WhatsApp</a>
+<form id="f"><input id="q" placeholder="Escribe tu pregunta…" autocomplete="off"><button class="btn">Enviar</button></form>
+<div class="dis">Información general y orientativa. En un caso urgente, contacta al despacho.</div></div>
+
+<div class="pn" id="admin"><div class="in">
+<h2>Entrenar al asistente</h2>
+<p style="color:var(--mu)">Edita los datos y las respuestas. El bot responde cuando detecta alguna palabra clave de la pregunta. Al terminar, pulsa “Guardar y publicar”.</p>
+<div id="alist"></div>
+<button class="btn ghost" id="addBtn">+ Agregar respuesta</button>
+<p id="st" style="color:var(--ac)"></p>
+<button class="btn" id="pubBtn">Guardar y publicar</button>
+<button class="btn ghost" id="closeAdmin">Cerrar</button>
+</div></div>
+
+<script type="application/json" id="kb">{"cfg":{"name":"Despacho Penal","phone":"525587641580","email":""},"kb":[
+{"q":"Detuvieron a un familiar, ¿qué hago?","k":"detuvieron,detenido,detencion,arrestaron,arresto,preso,policia,familiar","a":"Mantén la calma y actúa rápido:\n1) Averigua dónde está (policía, Fiscalía o Ministerio Público).\n2) La persona detenida tiene derecho a guardar silencio y a contar con un abogado desde el primer momento; no debe firmar ni declarar sin su defensor.\n3) Por regla general, el Ministerio Público solo puede retenerla hasta 48 horas antes de liberarla o ponerla ante un juez.\nContáctanos de inmediato para asumir la defensa."},
+{"q":"Me citaron o abrieron una carpeta en mi contra","k":"citatorio,citaron,carpeta,investigacion,me denunciaron,fiscalia,ministerio publico","a":"Un citatorio no es una detención, pero no conviene acudir solo. Antes de presentarte o declarar, consulta con un abogado penalista: lo que digas puede usarse en tu contra. Un defensor puede revisar la carpeta, valorar tu situación y acompañarte. No ignores el citatorio."},
+{"q":"¿Hay una orden de aprehensión en mi contra?","k":"orden de aprehension,aprehension,orden de arresto,amparo,me buscan","a":"Si existe, o temes que exista, una orden de aprehensión, un abogado puede verificar tu situación y, cuando proceda, promover un amparo. La rapidez es clave. Evita actuar por tu cuenta y contáctanos cuanto antes, de forma confidencial."},
+{"q":"Fui víctima de un delito, ¿cómo denuncio?","k":"victima,denunciar,denuncia,robo,fraude,lesiones,robaron,estafaron,agresion,extorsion","a":"Puedes presentar tu denuncia ante el Ministerio Público o la Fiscalía de tu estado. Conserva pruebas: mensajes, fotos, comprobantes y datos de testigos. Como víctima tienes derecho a un asesor jurídico, a que se investigue y a la reparación del daño. Podemos representarte y dar seguimiento a tu caso."},
+{"q":"¿Qué es la prisión preventiva y las medidas cautelares?","k":"prision preventiva,medidas cautelares,cautelar,libertad,fianza,audiencia,vinculacion,vincular","a":"En el sistema penal acusatorio, el juez decide en audiencia si la persona enfrentará el proceso en libertad, con medidas cautelares (como presentarse periódicamente o dar una garantía económica) o en prisión preventiva. Para ciertos delitos la ley la prevé de forma oficiosa. Una buena defensa en esa audiencia es decisiva."},
+{"q":"¿Cuánto cuesta la primera consulta?","k":"costo,cuesta,precio,honorarios,cobran,cotizacion,primera consulta,gratis","a":"Los honorarios dependen del tipo de caso y de su etapa. Primero evaluamos tu situación en una consulta inicial y después te damos una propuesta clara por escrito. Escríbenos para agendarla."},
+{"q":"¿Mi información es confidencial?","k":"confidencial,confidencialidad,secreto,privacidad,seguro","a":"Sí. Todo lo que nos cuentes está protegido por el secreto profesional entre abogado y cliente."}
+]}</script>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var D=JSON.parse($('#kb').textContent),W,art=null,user=null,greeted=false;
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function phone(){return (D.cfg.phone||'').replace(/\D/g,'')}
+function applyCfg(){
+  document.querySelectorAll('[data-b="name"]').forEach(function(e){e.textContent=D.cfg.name});
+  document.title=D.cfg.name+' · Defensa penal';
+  document.querySelectorAll('.wa').forEach(function(a){a.hidden=!phone();a.href='https://wa.me/'+phone()+'?text='+encodeURIComponent('Hola, vi su página web y necesito asesoría penal.')});
+  var m=$('#mail');m.hidden=!D.cfg.email;if(D.cfg.email)m.href='mailto:'+D.cfg.email;
+}
+var msgs=$('#msgs');
+function say(t,who){var d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function best(q){
+  var n=' '+norm(q)+' ',toks=n.trim().split(' ').filter(function(w){return w.length>3}),b=null,bs=0;
+  D.kb.forEach(function(e){
+    var s=0;(e.k||'').split(',').forEach(function(k){k=norm(k);if(!k)return;if(n.indexOf(' '+k+' ')>-1)s+=3;else if(k.length>4&&n.indexOf(k)>-1)s+=2});
+    var qt=norm(e.q).split(' ');toks.forEach(function(t){if(qt.indexOf(t)>-1)s+=1});
+    if(s>bs){bs=s;b=e}
+  });
+  return bs>=2?b:null;
+}
+var nq=0;
+function wa(box,msg,q){
+  if(!phone())return;
+  var b=document.createElement('div');b.style.marginTop='10px';
+  if(msg){var p=document.createElement('div');p.textContent=msg;b.appendChild(p)}
+  var a=document.createElement('a');a.className='wab';a.style.marginTop='8px';
+  a.href='https://wa.me/'+phone()+'?text='+encodeURIComponent('Hola, vi su página web. Mi duda: '+q);
+  a.target='_blank';a.rel='noopener';a.textContent='Continuar por WhatsApp';
+  b.appendChild(a);box.appendChild(b);
+}
+function ask(q){
+  q=q.trim();if(!q)return;say(q,'u');
+  var t=say('Escribiendo…','b');
+  setTimeout(function(){
+    var e=best(q);
+    if(e){t.textContent=e.a;nq++;var urg=/detuv|detenid|arrest|aprehens/.test(norm(q));
+      if(urg||nq>=2)wa(t,urg?'Si es un caso urgente, no esperes: escríbenos ahora.':'¿Tienes más dudas? Un abogado puede revisar tu caso directamente.',q)}
+    else{t.textContent='No tengo una respuesta precisa para eso, y cada caso penal es distinto. Lo mejor es que un abogado revise tu situación.';
+      wa(t,'',q);}
+    msgs.scrollTop=msgs.scrollHeight;
+  },450);
+}
+function chips(){var c=$('#chips');c.innerHTML='';D.kb.slice(0,6).forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e.q;b.onclick=function(){ask(e.q)};c.appendChild(b)})}
+function openChat(){
+  $('#chat').classList.add('open');$('#fab').hidden=true;chips();
+  if(!greeted){greeted=true;say('Hola, soy el asistente virtual de '+D.cfg.name+'. Puedo orientarte de forma general sobre temas penales. Elige una pregunta o escribe la tuya.','b')}
+  $('#q').focus();
+}
+document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=openChat});
+$('#cx').onclick=function(){$('#chat').classList.remove('open');$('#fab').hidden=false};
+$('#f').onsubmit=function(e){e.preventDefault();var i=$('#q');ask(i.value);i.value=''};
+
+function field(lbl,val,fn,ta){
+  var w=document.createElement('label');w.textContent=lbl;
+  var i=document.createElement(ta?'textarea':'input');i.value=val||'';i.oninput=function(){fn(i.value)};
+  w.appendChild(i);return w;
+}
+function renderAdmin(){
+  var L=$('#alist');L.innerHTML='';
+  L.append(field('Nombre del despacho',W.cfg.name,function(v){W.cfg.name=v}),
+    field('WhatsApp con lada (ej. 5215512345678)',W.cfg.phone,function(v){W.cfg.phone=v}),
+    field('Correo de contacto',W.cfg.email,function(v){W.cfg.email=v}));
+  var h=document.createElement('h3');h.textContent='Respuestas del bot';h.style.marginTop='24px';L.append(h);
+  W.kb.forEach(function(e,i){
+    var c=document.createElement('div');c.className='card';
+    c.append(field('Pregunta',e.q,function(v){e.q=v}),
+      field('Palabras clave (separadas por coma)',e.k,function(v){e.k=v}),
+      field('Respuesta',e.a,function(v){e.a=v},1));
+    var x=document.createElement('button');x.type='button';x.className='btn ghost';x.textContent='Eliminar';
+    x.onclick=function(){W.kb.splice(i,1);renderAdmin()};c.append(x);L.append(c);
+  });
+}
+function st(t){$('#st').textContent=t}
+$('#adminBtn').onclick=function(){W=JSON.parse(JSON.stringify(D));renderAdmin();st('');$('#admin').classList.add('open')};
+$('#closeAdmin').onclick=function(){$('#admin').classList.remove('open')};
+$('#addBtn').onclick=function(){W.kb.push({q:'',k:'',a:''});renderAdmin()};
+function build(){
+  var c=document.documentElement.cloneNode(true);
+  c.querySelector('#kb').textContent=JSON.stringify(D).replace(/</g,'\\u003c');
+  ['#msgs','#chips','#alist'].forEach(function(s){c.querySelector(s).innerHTML=''});
+  c.querySelector('#adminBtn').hidden=true;c.querySelector('#fab').hidden=false;
+  c.querySelector('#admin').classList.remove('open');c.querySelector('#chat').classList.remove('open');
+  c.querySelector('#st').textContent='';
+  return '<!doctype html>\n'+c.outerHTML;
+}
+$('#pubBtn').onclick=async function(){
+  if(!art){st('Publicar no está disponible en esta vista.');return}
+  W.kb=W.kb.filter(function(e){return e.q&&e.a});
+  D=JSON.parse(JSON.stringify(W));applyCfg();st('Publicando…');
+  try{await art.publish(build())}catch(err){st('No se pudo publicar: '+((err&&(err.message||err.code))||'error'))}
+};
+applyCfg();
+(async function(){
+  try{
+    if(!window.claude)return;
+    user=await claude.use('user');art=await claude.use('artifact');
+    if(art&&user&&(user.isOwner()||user.canEdit()))$('#adminBtn').hidden=false;
+  }catch(e){}
+})();
+})();
+</script></body></html>
